@@ -1,0 +1,15 @@
+{
+    "name": "saidpur-tourism-atlas",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Dynamic Web GIS for Restaurants and Tourism Facilities in Saidpur Village, Islamabad",
+    "scripts": {
+        "start": "node server/server.js",
+        "check": "node --check server/server.js && node --check public/app.js"
+    },
+    "dependencies": {
+        "dotenv": "^16.4.7",
+        "express": "^4.21.2",
+        "pg": "^8.13.3"
+    }
+}

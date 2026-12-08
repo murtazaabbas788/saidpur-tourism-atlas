@@ -1,0 +1,795 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Explore Saidpur | Tourism Atlas</title>
+
+    <!-- Leaflet -->
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- Marker Clustering -->
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+
+    <link rel="stylesheet" href="/style.css">
+
+    <script defer
+            src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+    </script>
+
+    <script defer
+            src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js">
+    </script>
+
+    <script defer src="/app.js"></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="brand">
+            <div class="brand-icon">S</div>
+
+            <div>
+                <p class="eyebrow">ISLAMABAD · PAKISTAN</p>
+                <h1>Explore Saidpur<span>.</span></h1>
+            </div>
+        </div>
+
+        <p class="tagline">
+            A guide to village dining, heritage &amp; culture.
+        </p>
+
+        <div class="header-actions">
+
+            <button id="admin-login" class="admin-button">
+                Admin login
+            </button>
+
+            <div id="connection" class="connection" role="status">
+                <span class="connection-dot"></span>
+                <span id="connection-text">Connecting...</span>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- INTRODUCTION & STATISTICS -->
+
+    <section class="intro">
+
+        <div class="intro-text">
+            <p class="eyebrow">THE VILLAGE, MAPPED</p>
+            <h2>Find your next stop.</h2>
+
+            <p class="intro-description">
+                Discover dining, heritage and visitor facilities.
+            </p>
+        </div>
+
+        <div class="stats">
+
+            <div class="stat">
+                <span id="total">—</span>
+                <small>Mapped places</small>
+            </div>
+
+            <div class="stat stat-restaurant">
+                <span id="restaurants">—</span>
+                <small>Dining</small>
+            </div>
+
+            <div class="stat stat-tourism">
+                <span id="tourism">—</span>
+                <small>Tourism</small>
+            </div>
+
+            <div class="stat stat-services">
+                <span id="services">—</span>
+                <small>Visitor services</small>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FULL-WIDTH WORKSPACE -->
+
+    <main class="workspace">
+
+        <aside class="sidebar">
+
+            <!-- SIDEBAR TABS -->
+
+            <nav class="sidebar-tabs"
+                 aria-label="Sidebar navigation">
+
+                <button class="tab-button active"
+                        data-tab="tools"
+                        aria-pressed="true">
+
+                    <span data-icon="layers"></span>
+                    Map tools
+                </button>
+
+                <button class="tab-button"
+                        data-tab="places"
+                        aria-pressed="false">
+
+                    <span data-icon="pin"></span>
+                    Places
+                </button>
+
+                <button class="tab-button"
+                        data-tab="sources"
+                        aria-pressed="false">
+
+                    <span data-icon="info"></span>
+                    Sources
+                </button>
+
+            </nav>
+
+
+            <!-- TAB 1: MAP TOOLS -->
+
+            <section id="panel-tools" class="tab-panel">
+
+                <div class="panel-heading">
+                    <h2>Map tools</h2>
+                    <p>Search and customize your map.</p>
+                </div>
+
+                <div class="tool-section">
+
+                    <label for="search">Find a location</label>
+
+                    <div class="search-wrapper">
+                        <span data-icon="search"></span>
+
+                        <input id="search"
+                               type="search"
+                               placeholder="Search places..."
+                               autocomplete="off"
+                               maxlength="200"
+                               aria-controls="suggestions">
+                    </div>
+
+                    <div id="suggestions"
+                         class="suggestions"
+                         hidden>
+                    </div>
+
+                </div>
+
+
+                <!-- FILTERS -->
+
+                <div class="tool-section">
+
+                    <div class="section-heading">
+                        <h3>Filter facilities</h3>
+
+                        <button id="reset"
+                                class="text-button">
+                            Reset
+                        </button>
+                    </div>
+
+                    <label for="category">Category</label>
+
+                    <select id="category">
+                        <option value="">All categories</option>
+                        <option value="Restaurant">Restaurants</option>
+                        <option value="Tourism">Tourism &amp; heritage</option>
+                        <option value="Visitor Service">Visitor services</option>
+                    </select>
+
+                    <label for="subcategory">Subcategory</label>
+
+                    <select id="subcategory">
+                        <option value="">All subcategories</option>
+                    </select>
+
+                </div>
+
+
+                <!-- BASEMAPS -->
+
+                <div class="tool-section">
+
+                    <h3>Basemap</h3>
+
+                    <div class="basemap-grid">
+
+                        <label class="basemap-option">
+
+                            <input type="radio"
+                                   name="basemap"
+                                   value="osm"
+                                   checked>
+
+                            <span class="basemap-preview osm-preview"></span>
+                            <small>Street</small>
+
+                        </label>
+
+                        <label class="basemap-option">
+
+                            <input type="radio"
+                                   name="basemap"
+                                   value="satellite">
+
+                            <span class="basemap-preview satellite-preview"></span>
+                            <small>Satellite</small>
+
+                        </label>
+
+                        <label class="basemap-option">
+
+                            <input type="radio"
+                                   name="basemap"
+                                   value="dark">
+
+                            <span class="basemap-preview dark-preview"></span>
+                            <small>Dark</small>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FACILITY LAYERS -->
+
+                <div class="tool-section">
+
+                    <h3>Facility layers</h3>
+
+                    <label class="checkbox-row">
+
+                        <input type="checkbox"
+                               data-category="Restaurant"
+                               checked>
+
+                        <span class="layer-symbol restaurant"
+                              data-icon="restaurant"></span>
+
+                        Restaurants
+
+                    </label>
+
+                    <label class="checkbox-row">
+
+                        <input type="checkbox"
+                               data-category="Tourism"
+                               checked>
+
+                        <span class="layer-symbol tourism"
+                              data-icon="tourism"></span>
+
+                        Tourism &amp; heritage
+
+                    </label>
+
+                    <label class="checkbox-row">
+
+                        <input type="checkbox"
+                               data-category="Visitor Service"
+                               checked>
+
+                        <span class="layer-symbol visitor"
+                              data-icon="visitor"></span>
+
+                        Visitor services
+
+                    </label>
+
+                </div>
+
+
+                <!-- DATA DOWNLOAD -->
+
+                <div class="tool-section">
+
+                    <h3>Export visible facilities</h3>
+
+                    <div class="export-buttons">
+
+                        <button id="csv"
+                                class="secondary-button"
+                                disabled>
+
+                            <span data-icon="download"></span>
+                            CSV
+
+                        </button>
+
+                        <button id="geojson"
+                                class="secondary-button"
+                                disabled>
+
+                            <span data-icon="download"></span>
+                            GeoJSON
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- TAB 2: PLACES -->
+
+            <section id="panel-places"
+                     class="tab-panel places-panel"
+                     hidden>
+
+                <div class="panel-heading">
+
+                    <div>
+                        <h2>Discover places</h2>
+                        <p id="result-count">Loading facilities...</p>
+                    </div>
+
+                    <button id="refresh" class="text-button">
+                        Refresh
+                    </button>
+
+                </div>
+
+                <div id="facility-list"
+                     class="facility-list">
+                </div>
+
+            </section>
+
+
+            <!-- TAB 3: SOURCES -->
+
+            <section id="panel-sources"
+                     class="tab-panel sources-panel"
+                     hidden>
+
+                <div class="panel-heading">
+                    <h2>Study area &amp; sources</h2>
+                    <p>About this academic Web GIS.</p>
+                </div>
+
+                <article class="source-item">
+
+                    <h3>Study area</h3>
+
+                    <p>
+                        Saidpur Village, Islamabad Capital Territory,
+                        Pakistan, at the foothills of the Margalla Hills.
+                    </p>
+
+                    <p>
+                        The original dataset was filtered in QGIS using
+                        a project-defined boundary based on OSM way
+                        595926426. Coverage was later extended to nearby
+                        recreational and visitor facilities.
+                    </p>
+
+                </article>
+
+                <article class="source-item">
+
+                    <h3>Facilities</h3>
+
+                    <p>
+                        Candidate locations were identified through
+                        OpenStreetMap, Overpass Turbo and research
+                        supplied by the project author.
+                    </p>
+
+                    <p>
+                        The spatial dataset was prepared using QGIS
+                        and stored in PostgreSQL/PostGIS.
+                    </p>
+
+                </article>
+
+                <article class="source-item">
+
+                    <h3>Coordinates</h3>
+
+                    <p>
+                        Each point represents an approximate facility
+                        location in WGS 84 (EPSG:4326). Points may not
+                        represent exact building entrances.
+                    </p>
+
+                    <p>
+                        Directions use the original stored coordinates.
+                    </p>
+
+                </article>
+
+                <article class="source-item">
+
+                    <h3>Coverage</h3>
+
+                    <p>
+                        This is a developing academic dataset, not a
+                        complete register or live account of facilities.
+                        Confirm details directly before travelling.
+                    </p>
+
+                </article>
+
+                <article class="source-item">
+
+                    <h3>Map data &amp; imagery</h3>
+
+                    <p>
+                        <a href="https://www.openstreetmap.org/copyright"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            © OpenStreetMap contributors
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="https://cloudless.eox.at/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            EOxCloudless
+                        </a>
+                        by EOX IT Services GmbH
+                        (Contains modified Copernicus Sentinel data 2023).
+                        Non-commercial imagery under CC BY-NC-SA 4.0.
+                    </p>
+
+                    <p>
+                        Dark Street uses a visual transformation of
+                        OpenStreetMap tiles.
+                    </p>
+
+                </article>
+
+                <article class="source-item">
+
+                    <h3>Technologies</h3>
+
+                    <div class="technology-tags">
+                        <span>QGIS</span>
+                        <span>PostGIS</span>
+                        <span>PostgreSQL</span>
+                        <span>Node.js</span>
+                        <span>Express</span>
+                        <span>Leaflet</span>
+                        <span>GeoJSON</span>
+                    </div>
+
+                </article>
+
+            </section>
+
+        </aside>
+
+
+        <!-- MAP PANEL -->
+
+        <section class="map-panel">
+
+            <div class="map-toolbar">
+
+                <div class="map-heading">
+                    <strong>Village map</strong>
+                    <small>Select a location to explore</small>
+                </div>
+
+                <div class="map-buttons">
+
+                    <button id="locate" title="Locate me">
+                        <span data-icon="locate"></span>
+                        Locate me
+                    </button>
+
+                    <button id="fit" title="Fit map">
+                        <span data-icon="fit"></span>
+                        Fit map
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="map-container">
+
+                <div id="map"></div>
+
+                <!-- COMPACT COLLAPSIBLE LEGEND -->
+
+                <div class="map-legend">
+
+                    <button id="legend-toggle"
+                            aria-expanded="true"
+                            aria-controls="legend-content">
+
+                        <span>Legend</span>
+                        <span id="legend-indicator">−</span>
+
+                    </button>
+
+                    <div id="legend-content">
+
+                        <div>
+                            <span class="layer-symbol restaurant"
+                                  data-icon="restaurant"></span>
+                            Restaurants
+                        </div>
+
+                        <div>
+                            <span class="layer-symbol tourism"
+                                  data-icon="tourism"></span>
+                            Tourism
+                        </div>
+
+                        <div>
+                            <span class="layer-symbol visitor"
+                                  data-icon="visitor"></span>
+                            Visitor services
+                        </div>
+
+                        <div>
+                            <span class="legend-cluster">3</span>
+                            Nearby places
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div id="map-status"
+                 class="map-status"
+                 role="status">
+
+                Loading spatial data...
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FIXED VIEWPORT FOOTER -->
+
+    <footer class="footer">
+
+        <span class="footer-left">
+            Web GIS Application Assignment no.3
+        </span>
+
+        <span class="footer-center">
+            @SheikhMurtazabinAbbas
+        </span>
+
+        <span class="footer-right">
+
+            Provisional research dataset ·
+
+            <a href="https://www.openstreetmap.org/copyright"
+               target="_blank"
+               rel="noopener noreferrer">
+                © OpenStreetMap contributors
+            </a>
+
+        </span>
+
+    </footer>
+
+
+    <!-- ADMIN LOGIN -->
+
+    <dialog id="login-dialog"
+            class="login-dialog"
+            aria-labelledby="login-title">
+
+        <div class="dialog-header">
+
+            <div>
+                <p class="eyebrow">DATABASE MANAGEMENT</p>
+                <h2 id="login-title">Admin access</h2>
+            </div>
+
+            <button id="close-login"
+                    class="close-button"
+                    aria-label="Close login">×</button>
+
+        </div>
+
+        <form id="login-form">
+
+            <label>
+                Admin token
+
+                <input id="admin-token"
+                       type="password"
+                       autocomplete="off"
+                       required>
+            </label>
+
+            <p id="login-error"
+               class="form-error"
+               role="alert"></p>
+
+            <button type="submit"
+                    class="primary-button full-width">
+                Sign in
+            </button>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- COMPACT ADMIN MANAGEMENT -->
+
+    <dialog id="admin-dialog"
+            class="admin-dialog"
+            aria-labelledby="admin-title">
+
+        <div class="dialog-header">
+
+            <div>
+                <p class="eyebrow">DATABASE MANAGEMENT</p>
+                <h2 id="admin-title">Manage facilities</h2>
+            </div>
+
+            <button id="close-admin"
+                    class="close-button"
+                    aria-label="Close admin panel">×</button>
+
+        </div>
+
+        <div class="admin-session">
+            Signed in as admin · Changes update PostgreSQL
+        </div>
+
+        <form id="facility-form">
+
+            <div class="admin-form-content">
+
+                <label>
+                    Select a facility
+
+                    <select id="admin-facility">
+                        <option value="">+ New facility</option>
+                    </select>
+                </label>
+
+                <div class="form-grid">
+
+                    <label>
+                        Facility name *
+                        <input name="name" maxlength="200" required>
+                    </label>
+
+                    <label>
+                        Main category *
+
+                        <select name="main_category" required>
+                            <option value="Restaurant">Restaurant</option>
+                            <option value="Tourism">Tourism</option>
+                            <option value="Visitor Service">Visitor Service</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Subcategory
+                        <input name="subcategory" maxlength="100">
+                    </label>
+
+                    <label>
+                        Contact number
+                        <input name="phone" type="tel" maxlength="50">
+                    </label>
+
+                    <label class="span-two">
+                        Address
+                        <input name="address" maxlength="1000">
+                    </label>
+
+                    <label>
+                        Latitude *
+
+                        <input name="latitude"
+                               type="number"
+                               step="any"
+                               min="-90"
+                               max="90"
+                               required>
+                    </label>
+
+                    <label>
+                        Longitude *
+
+                        <input name="longitude"
+                               type="number"
+                               step="any"
+                               min="-180"
+                               max="180"
+                               required>
+                    </label>
+
+                </div>
+                
+                <label>
+                    Data source
+                    <input
+                    name="source"
+                    maxlength="1000"
+                    placeholder="Enter the facility data source">
+                </label>
+
+                <p class="help-text">
+                    Enter decimal-degree coordinates in WGS 84.
+                </p>
+
+            </div>
+
+            <div class="admin-form-footer">
+
+                <p id="admin-message"
+                   class="admin-message"
+                   role="status"></p>
+
+                <div class="dialog-actions">
+
+                    <button type="submit" class="primary-button">
+                        Save facility
+                    </button>
+
+                    <button id="new-facility"
+                            type="button"
+                            class="secondary-button">
+                        Add new
+                    </button>
+
+                    <button id="delete-facility"
+                            type="button"
+                            class="danger-button"
+                            disabled>
+                        Delete selected
+                    </button>
+
+                    <button id="logout"
+                            type="button"
+                            class="secondary-button">
+                        Log out
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+</body>
+</html>

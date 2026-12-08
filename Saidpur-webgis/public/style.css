@@ -1,0 +1,1801 @@
+
+/* =========================================
+   1. THEME
+========================================= */
+
+:root {
+    --ink: #213B33;
+    --forest: #203D32;
+    --muted: #62736A;
+    --cream: #F7F5EE;
+    --white: #FFFFFF;
+    --line: #E0E5DC;
+
+    --restaurant: #C56A35;
+    --tourism: #27865B;
+    --visitor: #3679B5;
+
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+}
+
+
+/* =========================================
+   2. FULL VIEWPORT LAYOUT
+========================================= */
+
+* {
+    box-sizing: border-box;
+    scrollbar-width: thin;
+    scrollbar-color: #CBD4C9 transparent;
+}
+
+html {
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    height: 100dvh;
+
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+
+    min-width: 0;
+    overflow: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--tourism);
+    outline-offset: 2px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+a {
+    color: inherit;
+}
+
+svg {
+    display: block;
+}
+
+[data-icon] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+[data-icon] svg,
+button svg {
+    width: 14px;
+    height: 14px;
+}
+
+
+/* =========================================
+   3. HEADER
+========================================= */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 18px;
+    padding: 11px 16px;
+
+    background: var(--forest);
+    color: white;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-icon {
+    display: grid;
+    place-items: center;
+
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    border: 1px solid #C5D5BB;
+    border-radius: 50%;
+
+    font: italic 27px Georgia, serif;
+    color: #EFE5BD;
+}
+
+.eyebrow {
+    margin: 0 0 4px;
+
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: 1.5px;
+}
+
+.brand .eyebrow {
+    color: #C8D3BC;
+}
+
+.brand h1 {
+    margin: 0;
+    font: 25px Georgia, serif;
+}
+
+.brand h1 span {
+    color: #E9AF78;
+}
+
+.tagline {
+    margin: 0 0 0 auto;
+    font-size: 11px;
+    color: #DFE7DC;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.admin-button {
+    padding: 8px 12px;
+
+    color: white;
+    background: transparent;
+    border: 1px solid #FFFFFF50;
+    border-radius: 7px;
+
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.admin-button:hover {
+    background: #FFFFFF15;
+}
+
+.connection {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 7px 10px;
+
+    border: 1px solid #FFFFFF35;
+    border-radius: 20px;
+
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.connection-dot {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+    background: #D5B36A;
+}
+
+.connection.connected .connection-dot {
+    background: #78D9A0;
+}
+
+.connection.offline .connection-dot {
+    background: #F28C8C;
+}
+
+
+/* =========================================
+   4. COMPACT INTRODUCTION & STATISTICS
+========================================= */
+
+.intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 12px 16px;
+    gap: 14px;
+}
+
+.intro h2 {
+    margin: 3px 0 5px;
+
+    font: clamp(25px, 2.6vw, 36px) Georgia, serif;
+    letter-spacing: -0.8px;
+}
+
+.intro-description {
+    margin: 0;
+
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(90px, 1fr));
+    gap: 7px;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    min-width: 0;
+    padding: 8px 12px;
+
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+}
+
+.stat span {
+    display: block;
+    font: 25px Georgia, serif;
+    line-height: 1.15;
+}
+
+.stat small {
+    display: block;
+
+    margin-top: 4px;
+    font-size: 9px;
+    color: var(--muted);
+}
+
+.stat-restaurant span {
+    color: var(--restaurant);
+}
+
+.stat-tourism span {
+    color: var(--tourism);
+}
+
+.stat-services span {
+    color: var(--visitor);
+}
+
+
+/* =========================================
+   5. EDGE-TO-EDGE WORKSPACE
+========================================= */
+
+.workspace {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+
+    gap: 0;
+    margin: 0;
+    padding: 0;
+
+    min-width: 0;
+    min-height: 0;
+
+    overflow: hidden;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 0;
+
+    background: white;
+    border-right: 1px solid var(--line);
+    overflow: hidden;
+}
+
+.map-panel {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 0;
+
+    background: white;
+    overflow: hidden;
+}
+
+
+/* =========================================
+   6. SIDEBAR TABS
+========================================= */
+
+.sidebar-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 3px;
+    padding: 6px;
+
+    border-bottom: 1px solid var(--line);
+    flex-shrink: 0;
+}
+
+.tab-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+
+    padding: 10px 3px;
+
+    border: 0;
+    border-radius: 6px;
+
+    background: transparent;
+    color: var(--muted);
+
+    font-size: 10px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.tab-button:hover {
+    background: #F1F5EF;
+}
+
+.tab-button.active {
+    background: var(--forest);
+    color: white;
+}
+
+.tab-panel {
+    flex: 1;
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.places-panel {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.panel-heading {
+    display: flex;
+    flex-direction: column;
+
+    padding: 12px 12px 10px;
+    flex-shrink: 0;
+}
+
+.places-panel .panel-heading {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.panel-heading h2 {
+    margin: 0 0 4px;
+
+    font-size: 15px;
+    font-weight: 750;
+    letter-spacing: -0.25px;
+}
+
+.panel-heading p {
+    margin: 0;
+
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.text-button {
+    padding: 3px 0;
+
+    border: none;
+    background: transparent;
+    color: var(--tourism);
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   7. MAP TOOLS
+========================================= */
+
+.tool-section {
+    padding: 10px 12px;
+    border-top: 1px solid var(--line);
+}
+
+.tool-section h3 {
+    margin: 0 0 8px;
+
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.tool-section label:not(.checkbox-row):not(.basemap-option) {
+    display: block;
+
+    margin: 6px 0 4px;
+
+    font-size: 10px;
+    font-weight: 650;
+    color: var(--muted);
+}
+
+.tool-section input[type="search"],
+.tool-section select {
+    width: 100%;
+    min-width: 0;
+
+    padding: 8px 9px;
+
+    border: 1px solid var(--line);
+    border-radius: 7px;
+
+    background: #F8FAF6;
+    color: var(--ink);
+    font-size: 11px;
+}
+
+
+/* =========================================
+   8. SEARCH SUGGESTIONS
+========================================= */
+
+.search-wrapper {
+    position: relative;
+}
+
+.search-wrapper > span {
+    position: absolute;
+    left: 9px;
+    top: 50%;
+
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+}
+
+.search-wrapper input {
+    padding-left: 30px !important;
+}
+
+.suggestions {
+    margin-top: 5px;
+
+    border: 1px solid var(--line);
+    border-radius: 7px;
+
+    background: white;
+    overflow-y: auto;
+    max-height: 230px;
+
+    box-shadow: 0 5px 14px #213B3310;
+}
+
+.suggestion {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    gap: 7px;
+    padding: 8px;
+
+    border: 0;
+    border-bottom: 1px solid var(--line);
+
+    background: white;
+    color: var(--ink);
+    text-align: left;
+}
+
+.suggestion:last-child {
+    border-bottom: 0;
+}
+
+.suggestion:hover,
+.suggestion:focus-visible {
+    background: #EEF5EB;
+}
+
+.suggestion strong {
+    display: block;
+    font-size: 11px;
+}
+
+.suggestion small {
+    display: block;
+
+    color: var(--muted);
+    font-size: 9px;
+    margin-top: 2px;
+}
+
+
+/* =========================================
+   9. BASEMAP SELECTION
+========================================= */
+
+.basemap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+}
+
+.basemap-option {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 5px;
+    padding: 4px;
+
+    border: 1px solid var(--line);
+    border-radius: 6px;
+
+    cursor: pointer;
+}
+
+.basemap-option input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.basemap-option:has(input:checked) {
+    background: #EAF2E7;
+    border-color: var(--tourism);
+}
+
+.basemap-option:focus-within {
+    outline: 2px solid var(--tourism);
+}
+
+.basemap-preview {
+    display: block;
+    width: 100%;
+    height: 36px;
+
+    border-radius: 4px;
+}
+
+.osm-preview {
+    background: linear-gradient(
+        35deg,
+        #BDD3AC 25%,
+        #F0EEE2 26%,
+        #F0EEE2 53%,
+        #A9D0DC 54%,
+        #A9D0DC 64%,
+        #DDDACE 65%
+    );
+}
+
+.satellite-preview {
+    background: linear-gradient(
+        135deg,
+        #284B2D,
+        #6C8149,
+        #8D795A,
+        #375C39
+    );
+}
+
+.dark-preview {
+    background: repeating-linear-gradient(
+        35deg,
+        #27343B 0,
+        #27343B 12px,
+        #69767C 13px,
+        #69767C 14px
+    );
+}
+
+.basemap-option small {
+    font-size: 9px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   10. LAYER CONTROLS & SYMBOLS
+========================================= */
+
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin: 7px 0;
+
+    font-size: 11px;
+}
+
+.checkbox-row input {
+    margin: 0;
+    accent-color: var(--forest);
+}
+
+.layer-symbol {
+    display: inline-grid;
+    place-items: center;
+
+    width: 19px;
+    height: 19px;
+
+    border-radius: 5px;
+    color: white;
+
+    flex-shrink: 0;
+}
+
+.layer-symbol svg {
+    width: 12px;
+    height: 12px;
+}
+
+.restaurant {
+    --category-color: var(--restaurant);
+}
+
+.tourism {
+    --category-color: var(--tourism);
+}
+
+.visitor {
+    --category-color: var(--visitor);
+}
+
+.layer-symbol,
+.facility-symbol,
+.marker-symbol {
+    background: var(--category-color, var(--forest));
+}
+
+
+/* =========================================
+   11. FACILITY LIST
+========================================= */
+
+.facility-list {
+    flex: 1;
+    min-height: 0;
+
+    overflow-y: auto;
+    padding: 2px 6px 8px;
+}
+
+.facility-card {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) 12px;
+
+    align-items: center;
+    gap: 8px;
+
+    width: 100%;
+    padding: 9px 7px;
+
+    min-height: 57px;
+
+    border: 1px solid transparent;
+    border-bottom-color: #E7EBE3;
+    border-radius: 6px;
+
+    background: white;
+    color: var(--ink);
+    text-align: left;
+}
+
+.facility-card:hover,
+.facility-card.selected {
+    background: #F0F5ED;
+    border-color: #CBDAC8;
+}
+
+.facility-symbol {
+    display: grid;
+    place-items: center;
+
+    width: 28px;
+    height: 28px;
+
+    border-radius: 7px;
+    color: white;
+}
+
+.facility-symbol svg {
+    width: 16px;
+    height: 16px;
+}
+
+.category-label {
+    display: block;
+
+    color: var(--category-color);
+    font-size: 8px;
+    font-weight: 750;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.facility-card strong {
+    display: block;
+
+    margin: 3px 0;
+    font-size: 11px;
+    line-height: 1.35;
+}
+
+.facility-card small {
+    display: block;
+
+    color: var(--muted);
+    font-size: 9px;
+    line-height: 1.4;
+}
+
+.card-arrow {
+    color: #82968A;
+}
+
+.empty-state {
+    padding: 14px 8px;
+
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+
+/* =========================================
+   12. SOURCES
+========================================= */
+
+.source-item {
+    padding: 11px 12px;
+    border-top: 1px solid var(--line);
+}
+
+.source-item h3 {
+    margin: 0 0 6px;
+
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.source-item p {
+    margin: 5px 0;
+
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.65;
+}
+
+.source-item a {
+    color: var(--tourism);
+    text-underline-offset: 2px;
+}
+
+.technology-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.technology-tags span {
+    padding: 4px 6px;
+
+    background: #EDF3E9;
+    border-radius: 4px;
+
+    font-size: 9px;
+}
+
+
+/* =========================================
+   13. BUTTONS & EXPORTS
+========================================= */
+
+.primary-button,
+.secondary-button,
+.danger-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+    padding: 8px 10px;
+
+    border: 1px solid var(--line);
+    border-radius: 6px;
+
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.primary-button {
+    background: var(--forest);
+    color: white;
+    border-color: var(--forest);
+}
+
+.primary-button:hover {
+    background: #315A48;
+}
+
+.secondary-button {
+    background: white;
+    color: var(--ink);
+}
+
+.secondary-button:hover {
+    background: #EDF3E9;
+}
+
+.danger-button {
+    background: #FFF2F2;
+    color: #AA3939;
+    border-color: #EAD2D2;
+}
+
+.danger-button:hover:not(:disabled) {
+    background: #FBE0E0;
+}
+
+.full-width {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.export-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+}
+
+
+/* =========================================
+   14. MAP TOOLBAR
+========================================= */
+
+.map-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 10px;
+    padding: 7px 12px;
+
+    border-bottom: 1px solid var(--line);
+    flex-shrink: 0;
+}
+
+.map-heading {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.map-heading strong {
+    font-size: 12px;
+}
+
+.map-heading small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.map-buttons {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.map-buttons button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+    padding: 7px 9px;
+
+    border: 1px solid var(--line);
+    border-radius: 6px;
+
+    background: white;
+    color: var(--ink);
+
+    font-size: 10px;
+    font-weight: 650;
+}
+
+.map-buttons button:hover {
+    background: #EDF3E9;
+}
+
+
+/* =========================================
+   15. FULL-SIZE MAP
+========================================= */
+
+.map-container {
+    position: relative;
+    flex: 1;
+
+    min-height: 0;
+    min-width: 0;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+    background: #E6EBDF;
+}
+
+.map-status {
+    padding: 5px 10px;
+
+    min-height: 24px;
+    flex-shrink: 0;
+
+    color: var(--muted);
+    font-size: 10px;
+
+    border-top: 1px solid var(--line);
+}
+
+/* Public dark-styled OpenStreetMap.
+   Only raster tiles are transformed. */
+
+.dark-tiles {
+    filter: invert(100%)
+            hue-rotate(180deg)
+            brightness(92%)
+            contrast(90%);
+}
+
+
+/* =========================================
+   16. SMALL MAP LEGEND
+========================================= */
+
+.map-legend {
+    position: absolute;
+    z-index: 900;
+
+    bottom: 28px;
+    right: 8px;
+
+    width: 123px;
+
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+
+    box-shadow: 0 2px 9px #00000018;
+    overflow: hidden;
+}
+
+#legend-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    padding: 7px 8px;
+
+    border: 0;
+    background: white;
+    color: var(--ink);
+
+    font-size: 10px;
+    font-weight: 750;
+}
+
+#legend-indicator {
+    font-size: 14px;
+}
+
+#legend-content {
+    display: grid;
+    gap: 5px;
+
+    padding: 0 8px 8px;
+}
+
+#legend-content > div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    font-size: 9px;
+    color: var(--muted);
+}
+
+#legend-content .layer-symbol {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+}
+
+#legend-content svg {
+    width: 10px;
+    height: 10px;
+}
+
+.legend-cluster {
+    display: grid;
+    place-items: center;
+
+    width: 16px;
+    height: 16px;
+
+    border-radius: 50%;
+    background: var(--forest);
+    color: white;
+
+    font-size: 9px;
+}
+
+
+/* =========================================
+   17. SMALL CUSTOM MARKERS
+========================================= */
+
+.custom-marker {
+    background: transparent !important;
+    border: none !important;
+}
+
+.marker-symbol {
+    display: grid;
+    place-items: center;
+
+    width: 22px;
+    height: 22px;
+
+    color: white;
+
+    border: 1.5px solid white;
+    border-radius: 50% 50% 50% 3px;
+
+    transform: rotate(-45deg);
+    box-shadow: 0 1px 4px #00000040;
+}
+
+.marker-symbol svg {
+    width: 12px;
+    height: 12px;
+
+    transform: rotate(45deg);
+}
+
+.custom-marker:hover .marker-symbol,
+.custom-marker.marker-selected .marker-symbol {
+    outline: 2px solid var(--forest);
+    outline-offset: 1px;
+}
+
+
+/* =========================================
+   18. MARKER CLUSTERS
+========================================= */
+
+.custom-cluster {
+    background: transparent !important;
+    border: none !important;
+}
+
+.cluster-bubble {
+    display: grid;
+    place-items: center;
+
+    width: 29px;
+    height: 29px;
+
+    border: 2px solid white;
+    border-radius: 50%;
+
+    color: white;
+    background: var(--forest);
+
+    box-shadow:
+        0 0 0 3px #203D3230,
+        0 2px 5px #00000030;
+
+    font-size: 11px;
+    font-weight: 750;
+}
+
+
+/* =========================================
+   19. FACILITY POPUP
+========================================= */
+
+.facility-popup .leaflet-popup-content-wrapper {
+    padding: 0;
+
+    border-radius: 10px;
+    overflow: hidden;
+
+    box-shadow: 0 5px 22px #00000030;
+}
+
+.facility-popup .leaflet-popup-content {
+    width: 280px !important;
+    max-width: calc(100vw - 50px);
+
+    margin: 0;
+}
+
+.facility-popup .leaflet-popup-close-button {
+    top: 7px !important;
+    right: 7px !important;
+
+    width: 23px !important;
+    height: 23px !important;
+
+    background: #FFFFFF20 !important;
+    color: white !important;
+
+    border-radius: 50%;
+    font-size: 18px !important;
+}
+
+.popup-card {
+    color: var(--ink);
+    font-family: system-ui, sans-serif;
+}
+
+.popup-header {
+    padding: 12px 30px 12px 13px;
+
+    background: var(--forest);
+    color: white;
+}
+
+.popup-header.restaurant {
+    background: #8E4D29;
+}
+
+.popup-header.visitor {
+    background: #285C8A;
+}
+
+.popup-category {
+    font-size: 9px;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+
+    color: #FFFFFFC0;
+}
+
+.popup-header h3 {
+    margin: 4px 0;
+
+    font-size: 17px;
+    line-height: 1.3;
+}
+
+.popup-header p {
+    margin: 0 !important;
+
+    font-size: 10px;
+    color: #FFFFFFD0;
+}
+
+.popup-body {
+    padding: 4px 12px;
+
+    max-height: 175px;
+    overflow-y: auto;
+}
+
+.popup-field {
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1fr);
+
+    gap: 7px;
+    padding: 8px 0;
+
+    border-bottom: 1px solid #E7EBE3;
+}
+
+.popup-field:last-child {
+    border-bottom: none;
+}
+
+.popup-field-label {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.popup-value {
+    color: var(--ink);
+
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.45;
+
+    overflow-wrap: anywhere;
+}
+
+.popup-value a {
+    color: var(--tourism);
+    text-decoration: underline;
+}
+
+.popup-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 5px;
+    padding: 8px 12px 0;
+}
+
+.popup-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 31px;
+
+    padding: 7px 4px;
+
+    border: 1px solid var(--line);
+    border-radius: 6px;
+
+    background: white;
+    color: var(--ink) !important;
+
+    font-size: 10px;
+    font-weight: 650;
+
+    text-decoration: none;
+    text-align: center;
+}
+
+.popup-action:hover {
+    background: #EEF3EB;
+}
+
+.popup-action.primary {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: white !important;
+}
+
+.popup-note {
+    padding: 8px 12px 10px;
+
+    font-size: 9px;
+    color: var(--muted);
+}
+
+
+/* =========================================
+   20. FOOTER
+========================================= */
+
+.footer {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+
+    gap: 10px;
+    padding: 9px 12px;
+
+    background: var(--cream);
+
+    font-size: 9px;
+    color: var(--muted);
+}
+
+.footer-center {
+    text-align: center;
+
+    color: var(--forest);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.footer-right {
+    text-align: right;
+}
+
+.footer a {
+    text-underline-offset: 2px;
+}
+
+
+/* =========================================
+   21. COMPACT ADMIN DIALOG
+========================================= */
+
+dialog {
+    width: min(620px, 94vw);
+
+    max-height: 88vh;
+    max-height: 88dvh;
+
+    padding: 17px;
+
+    border: 1px solid var(--line);
+    border-radius: 12px;
+
+    background: #FCFDFB;
+    color: var(--ink);
+
+    box-shadow: 0 15px 60px #142A2340;
+}
+
+dialog::backdrop {
+    background: #142A2380;
+    backdrop-filter: blur(2px);
+}
+
+.login-dialog {
+    width: min(340px, 92vw);
+}
+
+.admin-dialog[open] {
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+}
+
+.dialog-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.dialog-header .eyebrow {
+    font-size: 8px;
+    color: var(--tourism);
+}
+
+.dialog-header h2 {
+    margin: 3px 0 9px;
+
+    font-size: 20px;
+    letter-spacing: -0.5px;
+}
+
+.close-button {
+    display: grid;
+    place-items: center;
+
+    width: 27px;
+    height: 27px;
+
+    padding: 0;
+
+    background: #EAF0E7;
+    color: var(--forest);
+
+    border: 0;
+    border-radius: 6px;
+    font-size: 20px;
+}
+
+.admin-session {
+    padding: 8px 9px;
+    margin: 4px 0 9px;
+
+    border: 1px solid #D8E6D5;
+    border-radius: 6px;
+
+    background: #EAF3E8;
+    color: var(--tourism);
+
+    font-size: 10px;
+    font-weight: 650;
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   22. COMPACT ADMIN FORM
+========================================= */
+
+#facility-form {
+    display: flex;
+    flex-direction: column;
+
+    min-height: 0;
+}
+
+.admin-form-content {
+    min-height: 0;
+    overflow-y: auto;
+
+    padding: 0 3px 4px 0;
+}
+
+dialog label {
+    display: block;
+
+    margin: 7px 0;
+
+    font-size: 10px;
+    font-weight: 650;
+}
+
+dialog input,
+dialog select,
+dialog textarea {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    margin-top: 4px;
+    padding: 8px 9px;
+
+    border: 1px solid #DCE4D9;
+    border-radius: 6px;
+
+    background: #F5F8F3;
+    color: var(--ink);
+
+    font-size: 11px;
+}
+
+dialog textarea {
+    resize: vertical;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 10px;
+}
+
+.form-grid label {
+    margin: 5px 0;
+}
+
+.span-two {
+    grid-column: 1 / -1;
+}
+
+#optional-fields {
+    margin-top: 8px;
+    padding: 8px 9px;
+
+    border: 1px solid var(--line);
+    border-radius: 6px;
+
+    background: #F8FAF6;
+}
+
+#optional-fields summary {
+    font-size: 11px;
+    font-weight: 650;
+
+    cursor: pointer;
+}
+
+.help-text {
+    margin: 7px 0;
+
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.admin-form-footer {
+    flex-shrink: 0;
+
+    padding-top: 5px;
+
+    border-top: 1px solid var(--line);
+}
+
+.dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 5px;
+}
+
+.dialog-actions #logout {
+    margin-left: auto;
+}
+
+.form-error {
+    color: #AD3434;
+    font-size: 11px;
+}
+
+.admin-message {
+    margin: 3px 0 6px;
+
+    color: var(--tourism);
+    font-size: 10px;
+}
+
+.admin-message.error {
+    color: #AD3434;
+}
+
+
+/* =========================================
+   23. TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .tagline {
+        display: none;
+    }
+
+    .workspace {
+        grid-template-columns: 260px minmax(0, 1fr);
+    }
+
+    .stats {
+        grid-template-columns: repeat(4, minmax(75px, 1fr));
+    }
+
+    .stat {
+        padding: 7px 8px;
+    }
+
+    .map-heading small {
+        display: none;
+    }
+}
+
+
+/* =========================================
+   24. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 680px) {
+
+    .header {
+        padding: 9px;
+        gap: 6px;
+    }
+
+    .brand {
+        gap: 6px;
+    }
+
+    .brand-icon {
+        width: 31px;
+        height: 31px;
+        font-size: 21px;
+    }
+
+    .brand h1 {
+        font-size: 19px;
+    }
+
+    .brand .eyebrow {
+        font-size: 7px;
+        letter-spacing: 0.8px;
+    }
+
+    .header-actions {
+        gap: 5px;
+    }
+
+    .admin-button {
+        padding: 7px;
+        font-size: 10px;
+    }
+
+    .connection {
+        padding: 6px;
+    }
+
+    #connection-text {
+        display: none;
+    }
+
+    .intro {
+        display: block;
+        padding: 7px 9px;
+    }
+
+    .intro .eyebrow,
+    .intro-description {
+        display: none;
+    }
+
+    .intro h2 {
+        margin: 0 0 6px;
+        font-size: 23px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 4px;
+    }
+
+    .stat {
+        padding: 5px 7px;
+        border-radius: 6px;
+    }
+
+    .stat span {
+        font-size: 20px;
+    }
+
+    .stat small {
+        font-size: 8px;
+    }
+
+    .workspace {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(0, 1.3fr) minmax(0, 1fr);
+    }
+
+    .map-panel {
+        grid-row: 1;
+    }
+
+    .sidebar {
+        grid-row: 2;
+        border-right: 0;
+        border-top: 1px solid var(--line);
+    }
+
+    .sidebar-tabs {
+        padding: 4px;
+    }
+
+    .tab-button {
+        padding: 7px 3px;
+    }
+
+    .map-toolbar {
+        padding: 5px 8px;
+    }
+
+    .map-status {
+        min-height: 18px;
+        padding: 3px 8px;
+        font-size: 9px;
+    }
+
+    .map-legend {
+        width: 105px;
+        bottom: 25px;
+    }
+
+    #legend-content > div {
+        font-size: 8px;
+    }
+
+    .popup-body {
+        max-height: 100px;
+    }
+
+    .footer {
+        grid-template-columns: 1fr;
+        gap: 2px;
+
+        padding: 4px;
+        font-size: 8px;
+    }
+
+    .footer-left,
+    .footer-right {
+        text-align: center;
+    }
+
+    .footer-center {
+        font-size: 9px;
+    }
+
+    dialog {
+        padding: 12px;
+    }
+
+    .form-grid {
+        column-gap: 6px;
+    }
+
+    .dialog-actions #logout {
+        margin-left: 0;
+    }
+}
+
+
+/* Short desktop screens */
+
+@media (max-height: 650px) and (min-width: 681px) {
+
+    .header {
+        padding-top: 7px;
+        padding-bottom: 7px;
+    }
+
+    .intro {
+        padding-top: 7px;
+        padding-bottom: 7px;
+    }
+
+    .intro h2 {
+        font-size: 27px;
+    }
+
+    .intro-description {
+        display: none;
+    }
+
+    .popup-body {
+        max-height: 110px;
+    }
+
+    .footer {
+        padding-top: 5px;
+        padding-bottom: 5px;
+    }
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
